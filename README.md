@@ -30,6 +30,43 @@ AgentStack/
 
 Mỗi thư mục trong `skills/` đại diện cho một Agent Skill riêng biệt. File `SKILL.md` chứa hướng dẫn, mục đích và các quy tắc sử dụng của skill đó.
 
+## Cấu trúc cơ bản của một Skill
+
+Theo chuẩn [Agent Skills Specification](https://agentskills.io/specification), mỗi skill được đóng gói trong một thư mục riêng:
+
+```text
+ten-skill/
+├── SKILL.md       # Bắt buộc: YAML metadata + hướng dẫn Markdown
+├── scripts/       # Tùy chọn: script thực thi (Python, Bash, ...)
+├── references/    # Tùy chọn: tài liệu tham khảo nạp khi cần
+└── assets/        # Tùy chọn: template, file mẫu, tài nguyên đi kèm
+```
+
+### 1. YAML Frontmatter (đầu file `SKILL.md`)
+
+Phần metadata đặt giữa hai dòng `---` ở đầu file giúp ChatGPT / Agent nhận diện và quyết định khi nào cần nạp skill:
+
+```yaml
+---
+name: ten-skill
+description: Mô tả ngắn gọn skill làm gì, khi nào nên dùng và khi nào không dùng.
+---
+```
+
+* **`name` (bắt buộc):** Tối đa 64 ký tự, chỉ gồm chữ thường (`a-z`), số (`0-9`) và dấu gạch ngang (`-`), không bắt đầu hoặc kết thúc bằng `-` (thường đặt trùng tên thư mục).
+* **`description` (bắt buộc):** Tối đa 1024 ký tự, nêu rõ **chức năng**, **ngữ cảnh kích hoạt** (*Use when / Dùng khi...*) và **giới hạn phạm vi** (*Do not use / Không dùng khi...*).
+* **Các trường tùy chọn:** `license`, `compatibility`, `metadata`, `allowed-tools`.
+
+### 2. Phần hướng dẫn Markdown (thân file `SKILL.md`)
+
+Phần nội dung bên dưới frontmatter hướng dẫn chi tiết cách thực hiện tác vụ, thường gồm các mục:
+
+1. **Mục tiêu:** Skill giải quyết vấn đề gì.
+2. **Ngữ cảnh & Đầu vào:** Cách xử lý khi thiếu thông tin hoặc tùy chỉnh theo đối tượng.
+3. **Quy trình từng bước:** Các bước cụ thể, rõ ràng để AI làm theo nhất quán.
+4. **Quy tắc ràng buộc:** Những điều bắt buộc tuân thủ hoặc cần tránh.
+5. **Định dạng đầu ra:** Mẫu cấu trúc kết quả mong muốn.
+
 ## Cách đóng góp
 
 Khi thêm một skill mới:
